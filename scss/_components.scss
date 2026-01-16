@@ -1,0 +1,896 @@
+.tag {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 24.4rem;
+  max-width: 12rem;
+  padding: 0.4rem 0.6rem;
+  &.blue-tag {
+    .icon {
+      background-color: rgba(63, 104, 186, 0.15);
+    }
+    span {
+      color: #3f67ba;
+    }
+  }
+  .icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    background-color: rgba(194, 0, 0, 0.2);
+    border-radius: 50%;
+    @include centerTotalFlex;
+  }
+  span {
+    margin-left: 0.8rem;
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 150%;
+    color: #c20001;
+  }
+}
+
+.search {
+  background-color: white;
+  border-radius: 12.2rem;
+  width: 100%;
+  max-width: 40rem;
+  height: 5.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 2.5rem;
+  padding-right: 0.7rem;
+  border: 0.1rem solid transparent;
+  transition: border-color 0.3s;
+  &:hover {
+    border: 0.1rem solid #3e75c3;
+  }
+  input[type="text"] {
+    border: 0;
+    outline: none;
+    width: 80%;
+    font-size: 1.5rem;
+    line-height: 150%;
+    color: #55778f;
+    &::placeholder {
+      color: #a0afba;
+    }
+  }
+  button {
+    background-color: rgba(158, 185, 225, 0.1);
+    border-radius: 50%;
+    width: 4.2rem;
+    height: 4.2rem;
+    border: 0.1rem solid transparent;
+    transition: all 0.3s;
+    pointer-events: none;
+    opacity: 0.5;
+    @include centerTotalFlex;
+    &.active {
+      opacity: 1;
+      border: 0.1rem solid #3e75c3;
+      pointer-events: all;
+    }
+  }
+}
+
+.type-filter {
+  display: flex;
+  align-items: center;
+  filter: grayscale(100%);
+  opacity: 0.6;
+  transition: all 0.3s;
+  &:hover,
+  &.active {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+  .icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    margin-right: 0.8rem;
+    @include centerTotalFlex;
+  }
+  span {
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 150%;
+    color: #acb9c1;
+  }
+  &.all {
+    span {
+      color: var(--blue-primary);
+    }
+  }
+  &.bug {
+    span {
+      color: var(--type-bug);
+    }
+  }
+  &.dark {
+    span {
+      color: var(--type-dark);
+    }
+  }
+  &.dragon {
+    span {
+      color: var(--type-dragon);
+    }
+  }
+  &.electric {
+    span {
+      color: var(--type-electric);
+    }
+  }
+  &.fairy {
+    span {
+      color: var(--type-fairy);
+    }
+  }
+  &.fighting {
+    span {
+      color: var(--type-fighting);
+    }
+  }
+  &.ground {
+    span {
+      color: var(--type-ground);
+    }
+  }
+  &.ice {
+    span {
+      color: var(--type-ice);
+    }
+  }
+  &.normal {
+    span {
+      color: var(--type-normal);
+    }
+  }
+  &.poison {
+    span {
+      color: var(--type-poison);
+    }
+  }
+  &.psychic {
+    span {
+      color: var(--type-psychic);
+    }
+  }
+  &.rock {
+    span {
+      color: var(--type-rock);
+    }
+  }
+  &.ghost {
+    span {
+      color: var(--type-ghost);
+    }
+  }
+  &.grass {
+    span {
+      color: var(--type-grass);
+    }
+  }
+  &.steel {
+    span {
+      color: var(--type-steel);
+    }
+  }
+  &.water {
+    span {
+      color: var(--type-water);
+    }
+  }
+  &.fire {
+    span {
+      color: var(--type-fire);
+    }
+  }
+  &.flying {
+    span {
+      color: var(--type-flying);
+    }
+  }
+}
+
+.card-pokemon {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  height: 30rem;
+  background-color: white;
+  box-shadow: 0rem 1rem 5rem -0.5rem rgba(183, 189, 193, 0.3);
+  border-radius: 1.2rem;
+  z-index: 1;
+  transition: all 0.3s;
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: 0rem 1.2rem 4rem -0.5rem rgba(90, 96, 100, 0.3);
+  }
+  &.bug {
+    .image {
+      &:after {
+        background-color: rgba(156, 186, 72, 0.2);
+      }
+    }
+  }
+  &.dark {
+    .image {
+      &:after {
+        background-color: rgba(89, 87, 97, 0.2);
+      }
+    }
+  }
+  &.dragon {
+    .image {
+      &:after {
+        background-color: rgba(44, 106, 193, 0.2);
+      }
+    }
+  }
+  &.electric {
+    .image {
+      &:after {
+        background-color: rgba(238, 218, 103, 0.2);
+      }
+    }
+  }
+  &.fairy {
+    .image {
+      &:after {
+        background-color: rgba(226, 151, 225, 0.2);
+      }
+    }
+  }
+  &.fighting {
+    .image {
+      &:after {
+        background-color: rgba(196, 77, 97, 0.2);
+      }
+    }
+  }
+  &.ground {
+    .image {
+      &:after {
+        background-color: rgba(206, 128, 86, 0.2);
+      }
+    }
+  }
+  &.ice {
+    .image {
+      &:after {
+        background-color: rgba(139, 206, 193, 0.2);
+      }
+    }
+  }
+  &.normal {
+    .image {
+      &:after {
+        background-color: rgba(160, 162, 159, 0.2);
+      }
+    }
+  }
+  &.poison {
+    .image {
+      &:after {
+        background-color: rgba(172, 106, 202, 0.2);
+      }
+    }
+  }
+  &.psychic {
+    .image {
+      &:after {
+        background-color: rgba(235, 140, 133, 0.2);
+      }
+    }
+  }
+  &.rock {
+    .image {
+      &:after {
+        background-color: rgba(139, 206, 193, 0.2);
+      }
+    }
+  }
+  &.ghost {
+    .image {
+      &:after {
+        background-color: rgba(97, 110, 183, 0.2);
+      }
+    }
+  }
+  &.grass {
+    .image {
+      &:after {
+        background-color: rgba(114, 184, 97, 0.2);
+      }
+    }
+  }
+  &.steel {
+    .image {
+      &:after {
+        background-color: rgba(101, 148, 161, 0.2);
+      }
+    }
+  }
+  &.water {
+    .image {
+      &:after {
+        background-color: rgba(136, 163, 212, 0.2);
+      }
+    }
+  }
+  &.fire {
+    .image {
+      &:after {
+        background-color: rgba(246, 109, 109, 0.2);
+      }
+    }
+  }
+  &.flying {
+    .image {
+      &:after {
+        background-color: rgba(166, 187, 232, 0.2);
+      }
+    }
+  }
+  .image {
+    position: relative;
+    width: 20rem;
+    height: 20rem;
+    @include centerTotalFlex;
+    margin: 0 auto;
+    margin-bottom: 1.6rem;
+    .thumb-img {
+      max-width: 14.2rem;
+      max-height: 14.2rem;
+    }
+    &:after {
+      position: absolute;
+      content: "";
+      width: 16.5rem;
+      height: 16.5rem;
+      border-radius: 50%;
+      z-index: -1;
+    }
+  }
+  .info {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 2.8rem;
+    .text {
+      span {
+        text-align: left;
+        display: block;
+        font-weight: 500;
+        font-size: 1.4rem;
+        line-height: 150%;
+        color: #7a7d80;
+        margin-bottom: 0.8rem;
+      }
+    }
+    .icon {
+      margin-bottom: 0.8rem;
+    }
+  }
+  @media (max-width: 1200px) {
+    max-width: 100%;
+  }
+  @media (max-width: 560px) {
+    max-width: 85%;
+  }
+}
+
+.tag-type {
+  display: inline-block;
+  padding: 0 1.8rem;
+  line-height: 2.4rem;
+  border-radius: 0.2rem;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+  &.bug {
+    color: var(--type-bug);
+    background-color: rgba(156, 186, 72, 0.1);
+  }
+  &.dark {
+    color: var(--type-dark);
+    background-color: rgba(89, 87, 97, 0.1);
+  }
+  &.dragon {
+    color: var(--type-dragon);
+    background-color: rgba(44, 106, 193, 0.1);
+  }
+  &.electric {
+    color: var(--type-electric);
+    background-color: rgba(212, 188, 52, 0.1);
+  }
+  &.fairy {
+    color: var(--type-fairy);
+    background-color: rgba(226, 150, 225, 0.1);
+  }
+  &.fighting {
+    color: var(--type-fighting);
+    background-color: rgba(196, 77, 97, 0.1);
+  }
+  &.ground {
+    color: var(--type-ground);
+    background-color: rgba(206, 128, 86, 0.1);
+  }
+  &.ice {
+    color: var(--type-ice);
+    background-color: rgba(113, 186, 171, 0.1);
+  }
+  &.normal {
+    color: var(--type-normal);
+    background-color: rgba(144, 144, 144, 0.1);
+  }
+  &.poison {
+    color: var(--type-poison);
+    background-color: rgba(172, 106, 202, 0.1);
+  }
+  &.psychic {
+    color: var(--type-psychic);
+    background-color: rgba(235, 140, 133, 0.1);
+  }
+  &.rock {
+    color: var(--type-rock);
+    background-color: rgba(132, 190, 179, 0.1);
+  }
+  &.ghost {
+    color: var(--type-ghost);
+    background-color: rgba(97, 110, 183, 0.1);
+  }
+  &.grass {
+    color: var(--type-grass);
+    background-color: rgba(114, 184, 97, 0.1);
+  }
+  &.steel {
+    color: var(--type-steel);
+    background-color: rgba(101, 148, 161, 0.1);
+  }
+  &.water {
+    color: var(--type-water);
+    background-color: rgba(79, 120, 190, 0.1);
+  }
+  &.fire {
+    color: var(--type-fire);
+    background-color: rgba(233, 99, 3, 0.1);
+  }
+  &.flying {
+    color: var(--type-flying);
+    background-color: rgba(117, 140, 189, 0.1);
+  }
+}
+
+.btn-load-more {
+  background-color: rgba(63, 93, 179, 0.1);
+  border-radius: 0.6rem;
+  padding: 1.4rem 2rem;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+  color: var(--blue-primary);
+  transition: all 0.3s;
+  &:hover {
+    background-color: var(--blue-primary);
+    color: white;
+  }
+}
+
+.modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+  &[type-pokemon-modal="bug"] {
+    .left {
+      background-image: url("../img/bg-types/bug.svg");
+    }
+  }
+  &[type-pokemon-modal="dark"] {
+    .left {
+      background-image: url("../img/bg-types/dark.svg");
+    }
+  }
+  &[type-pokemon-modal="dragon"] {
+    .left {
+      background-image: url("../img/bg-types/dragon.svg");
+    }
+  }
+  &[type-pokemon-modal="electric"] {
+    .left {
+      background-image: url("../img/bg-types/electric.svg");
+    }
+  }
+  &[type-pokemon-modal="fairy"] {
+    .left {
+      background-image: url("../img/bg-types/fairy.svg");
+    }
+  }
+  &[type-pokemon-modal="fighting"] {
+    .left {
+      background-image: url("../img/bg-types/fighting.svg");
+    }
+  }
+  &[type-pokemon-modal="ground"] {
+    .left {
+      background-image: url("../img/bg-types/ground.svg");
+    }
+  }
+  &[type-pokemon-modal="ice"] {
+    .left {
+      background-image: url("../img/bg-types/ice.svg");
+    }
+  }
+  &[type-pokemon-modal="normal"] {
+    .left {
+      background-image: url("../img/bg-types/normal.svg");
+    }
+  }
+  &[type-pokemon-modal="poison"] {
+    .left {
+      background-image: url("../img/bg-types/poison.svg");
+    }
+  }
+  &[type-pokemon-modal="psychic"] {
+    .left {
+      background-image: url("../img/bg-types/psychic.svg");
+    }
+  }
+  &[type-pokemon-modal="rock"] {
+    .left {
+      background-image: url("../img/bg-types/rock.svg");
+    }
+  }
+  &[type-pokemon-modal="ghost"] {
+    .left {
+      background-image: url("../img/bg-types/ghost.svg");
+    }
+  }
+  &[type-pokemon-modal="grass"] {
+    .left {
+      background-image: url("../img/bg-types/grass.svg");
+    }
+  }
+  &[type-pokemon-modal="steel"] {
+    .left {
+      background-image: url("../img/bg-types/steel.svg");
+    }
+  }
+  &[type-pokemon-modal="water"] {
+    .left {
+      background-image: url("../img/bg-types/water.svg");
+    }
+  }
+  &[type-pokemon-modal="fire"] {
+    .left {
+      background-image: url("../img/bg-types/fire.svg");
+    }
+  }
+  &[type-pokemon-modal="flying"] {
+    .left {
+      background-image: url("../img/bg-types/flying.svg");
+    }
+  }
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+  .box {
+    position: fixed;
+    width: 100%;
+    max-width: 71rem;
+    height: 50.8rem;
+    background-color: white;
+    z-index: 1;
+    box-shadow: 0rem 1rem 4rem rgba(13, 12, 71, 0.05);
+    border-radius: 1.6rem;
+    display: flex;
+    transform: translateY(4rem);
+    transition: transform 0.3s ease;
+    .close {
+      position: absolute;
+      top: -4.4rem;
+      right: 0;
+      width: 3.6rem;
+      height: 3.6rem;
+      background-color: white;
+      border-radius: 0.8rem;
+      @include centerTotalFlex;
+    }
+    .left {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 19rem;
+      background-repeat: no-repeat;
+      background-position: center center;
+      .icon {
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        width: 3.4rem;
+        height: 3.4rem;
+        background-color: white;
+        border-radius: 50%;
+        @include centerTotalFlex;
+      }
+      .image {
+        position: absolute;
+        left: 1.4rem;
+        top: 15.2rem;
+        width: 20.2rem;
+        img {
+          width: 100%;
+        }
+      }
+    }
+    .right {
+      width: 100%;
+      max-width: 52rem;
+      padding: 3.2rem 7.2rem;
+      .name {
+        display: flex;
+        align-items: flex-end;
+        margin-bottom: 1rem;
+        h2 {
+          font-family: "Montserrat", sans-serif;
+          font-weight: 700;
+          font-size: 2.8rem;
+          line-height: 3.4rem;
+          letter-spacing: -0.01em;
+          color: #2f3133;
+        }
+        span {
+          position: relative;
+          top: -0.2rem;
+          margin-left: 0.8rem;
+          font-family: "Montserrat", sans-serif;
+          font-weight: 400;
+          font-size: 1.6rem;
+          line-height: 2rem;
+          letter-spacing: -0.01em;
+          color: #7a7d80;
+        }
+      }
+      .type {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        width: 100%;
+        margin-bottom: 3.2rem;
+        li {
+          &:not(:first-child) {
+            margin-left: 1rem;
+          }
+        }
+      }
+      .info {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 3.2rem;
+        li {
+          &:not(:first-child) {
+            margin-left: 4.8rem;
+          }
+          span {
+            display: block;
+            font-weight: 400;
+            font-size: 1.3rem;
+            line-height: 1.6rem;
+            letter-spacing: -0.01em;
+            color: #7a7d80;
+            margin-bottom: 0.4rem;
+          }
+          strong {
+            font-family: "Montserrat", sans-serif;
+            font-weight: 600;
+            font-size: 1.4rem;
+            line-height: 1.7rem;
+            letter-spacing: -0.01em;
+            color: #2f3133;
+          }
+        }
+      }
+      .weak {
+        margin-bottom: 2rem;
+        h4 {
+          font-weight: 600;
+          font-size: 1.3rem;
+          line-height: 1.6rem;
+          letter-spacing: -0.01em;
+          color: #4d5053;
+          margin-bottom: 1.6rem;
+        }
+        ul {
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+          grid-gap: 1rem;
+          width: 100%;
+          li {
+            .tag-type {
+              width: 100%;
+              text-align: center;
+            }
+          }
+        }
+      }
+      .stats {
+        h5 {
+          font-weight: 600;
+          font-size: 1.3rem;
+          line-height: 1.6rem;
+          letter-spacing: -0.01em;
+          color: #4d5053;
+          margin-bottom: 1.6rem;
+        }
+        .all {
+          .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            &:not(:last-child) {
+              margin-bottom: 1.2rem;
+            }
+            span {
+              display: block;
+              font-weight: 400;
+              font-size: 1.2rem;
+              line-height: 1.5rem;
+              color: #7a7d80;
+              width: 6.8rem;
+            }
+            .bar-status {
+              position: relative;
+              width: 100%;
+              max-width: 28rem;
+              height: 0.3rem;
+              background-color: #eff3f6;
+              .bar {
+                position: absolute;
+                top: 0;
+                left: 0;
+                max-width: 99%;
+                height: 100%;
+                z-index: 0;
+                background-color: #c20001;
+              }
+              .separator {
+                position: absolute;
+                top: 0;
+                left: 0;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                li {
+                  margin-top: -0.2rem;
+                  width: 0.4rem;
+                  height: 0.6rem;
+                  background-color: white;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  @media (max-width: 560px) {
+    .box {
+      flex-direction: column;
+      width: 90%;
+      height: 85%;
+      .close {
+        top: -4rem;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 0.8rem 0.8rem 0 0;
+        img {
+          width: 2rem;
+        }
+      }
+      .left {
+        border-radius: 1.6rem 0 0 0;
+        max-width: 100%;
+        height: 12.5rem;
+        background-size: cover;
+        .image {
+          top: 2rem;
+          left: 50%;
+          width: 12rem;
+          margin-left: -6rem;
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+      }
+      .right {
+        padding: 2.4rem 2.4rem;
+        .name {
+          margin-bottom: 1rem;
+          justify-content: center;
+        }
+        .type {
+          margin-bottom: 2rem;
+          justify-content: center;
+        }
+        .info {
+          margin-bottom: 2rem;
+          justify-content: center;
+        }
+        .weak {
+          margin-bottom: 2rem;
+          h4 {
+            text-align: center;
+          }
+          ul {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-gap: 1rem;
+            li {
+              &:not(:first-child) {
+                margin: 0;
+              }
+              .tag-type {
+                width: 100%;
+                text-align: center;
+              }
+            }
+          }
+        }
+        .stats {
+          .all {
+            .item {
+              .bar-status {
+                max-width: 75%;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.open-modal {
+  .modal {
+    opacity: 1;
+    pointer-events: all;
+    .box {
+      transform: translateY(0);
+    }
+  }
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
